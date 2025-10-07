@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript arguments Object Examples</title>
+</head>
+
+<body>
+  <h2>🧠 JavaScript <code>arguments</code> Object Examples</h2>
+  <button onclick="basicArguments()">🔹 Basic Use</button>
+  <button onclick="sumAll()">➕ Sum All Arguments</button>
+  <button onclick="printTypes()">🔍 Print Argument Types</button>
+  <button onclick="convertToArray()">📦 Convert to Real Array</button>
+  <button onclick="dynamicGreeting()">🙋‍♂️ Dynamic Greetings</button>
+
+  <script>
+    // ====================================================
+    // 🔹 1️⃣ BASIC USAGE - arguments ek built-in object hai
+    // ====================================================
+    function basicArguments() {
+      function showArguments(a, b) {
+        // 'arguments' object function ke andar hi kaam karta hai
+        alert("Total arguments passed: " + arguments.length);
+        alert("First argument: " + arguments[0]);
+        alert("Second argument: " + arguments[1]);
+      }
+
+      showArguments("Hello", "World");
+    }
+
+    // ====================================================
+    // 🔹 2️⃣ SUM ALL - arguments ka loop mein use
+    // ====================================================
+    function sumAll() {
+      function sum() {
+        let total = 0;
+        for (let i = 0; i < arguments.length; i++) {
+          total += arguments[i];  // sabhi arguments ko add karna
+        }
+        alert("Total sum: " + total);
+      }
+
+      sum(10, 20, 30, 40); // Output: 100
+    }
+
+    // ====================================================
+    // 🔹 3️⃣ ARGUMENT TYPES - har argument ka typeof
+    // ====================================================
+    function printTypes() {
+      function checkTypes() {
+        let result = "";
+        for (let i = 0; i < arguments.length; i++) {
+          result += `Arg[${i}] = ${arguments[i]} (Type: ${typeof arguments[i]})\n`;
+        }
+        alert(result);
+      }
+
+      checkTypes("Meghraj", 25, true, null, { lang: "JS" });
+    }
+
+    // ====================================================
+    // 🔹 4️⃣ CONVERT TO ARRAY - arguments ko real array mein badalna
+    // ====================================================
+    function convertToArray() {
+      function toArrayDemo() {
+        // Array.from() se arguments object ko real array bana rahe hain
+        let argsArray = Array.from(arguments);
+        console.log("Original arguments:", arguments);  // object-like
+        console.log("Converted to array:", argsArray);  // real array
+        alert("Check console for array conversion");
+      }
+
+      toArrayDemo("Apple", "Banana", "Mango");
+    }
+
+    // ====================================================
+    // 🔹 5️⃣ DYNAMIC GREETING - unknown no. of names handle karna
+    // ====================================================
+    function dynamicGreeting() {
+      function greetAll() {
+        let msg = "Hello ";
+        for (let i = 0; i < arguments.length; i++) {
+          msg += arguments[i];
+          if (i !== arguments.length - 1) msg += ", ";
+        }
+        alert(msg + "!");
+      }
+
+      greetAll("Ravi", "Sneha", "Priya", "Amit");
+    }
+  </script>
+</body>
+
+</html>

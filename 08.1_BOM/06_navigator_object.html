@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Navigator Object</title>
+</head>
+
+<body>
+    <h1>🧭 Navigator Object Demo</h1>
+
+    <button onclick="showNavigatorInfo()">Show Navigator Info</button>
+    <button onclick="checkOnlineStatus()">Check Online Status</button>
+    <button onclick="getGeolocation()">Get Geolocation (if allowed)</button>
+
+    <p>📋 Check your browser console for full navigator info</p>
+
+    <script>
+        // 🧾 1. Basic Navigator Information
+        function showNavigatorInfo() {
+            console.log("🧭 navigator object:", navigator);
+
+            // ➤ Browser ka naam (mostly 'Netscape' hi hota hai)
+            console.log("📛 appName:", navigator.appName);
+
+            // ➤ Browser ka version string
+            console.log("🔢 appVersion:", navigator.appVersion);
+
+            // ➤ User-agent string (browser + OS + engine info)
+            console.log("🕵️ userAgent:", navigator.userAgent);
+
+            // ➤ Browser ka language preference
+            console.log("🈯 language:", navigator.language);
+
+            // ➤ Array of all preferred languages
+            console.log("🌐 languages:", navigator.languages);
+
+            // ➤ Platform (Operating System)
+            console.log("💻 platform:", navigator.platform);
+
+            // ➤ Product engine (usually "Gecko")
+            console.log("⚙️ product:", navigator.product);
+
+            // ➤ Browser online hai ya nahi
+            console.log("📶 onLine:", navigator.onLine);
+
+            // ➤ Cookies allowed hai ya nahi
+            console.log("🍪 cookieEnabled:", navigator.cookieEnabled);
+
+            // ➤ Java enabled hai ya nahi (most modern browsers don’t support Java applets)
+            console.log("☕ javaEnabled():", navigator.javaEnabled());
+
+            // ➤ Do Not Track setting
+            console.log("🚫 doNotTrack:", navigator.doNotTrack);
+        }
+
+        // 📶 2. Online ya Offline check
+        function checkOnlineStatus() {
+            if (navigator.onLine) {
+                alert("✅ You are online");
+            } else {
+                alert("❌ You are offline");
+            }
+        }
+
+        // 📍 3. Geolocation access (User permission required)
+        function getGeolocation() {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        console.log("📍 Latitude:", position.coords.latitude);
+                        console.log("📍 Longitude:", position.coords.longitude);
+                        alert(`📍 Your location:\nLat: ${position.coords.latitude}\nLong: ${position.coords.longitude}`);
+                    },
+                    function (error) {
+                        console.warn("❌ Error getting location:", error.message);
+                    }
+                );
+            } else {
+                alert("🚫 Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+</body>
+
+</html>

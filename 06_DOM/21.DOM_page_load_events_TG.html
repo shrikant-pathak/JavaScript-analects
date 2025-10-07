@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Load Events in JavaScript</title>
+</head>
+
+<body style="background-color: #1e1e1e; color: white; font-family: Arial, sans-serif;">
+  <h2>Page Load Events in JavaScript</h2>
+
+  <p>
+    JavaScript mein page load se related do common events hote hain:<br><br>
+    1️⃣ <strong>DOMContentLoaded</strong> - Jab pura HTML structure browser parse kar leta hai (images abhi load nahi
+    hote).<br>
+    2️⃣ <strong>load</strong> - Jab pura page including images, styles, scripts etc. load ho jaata hai.
+  </p>
+
+  <img src="https://wallpapercat.com/w/full/0/f/3/5815630-3840x2160-desktop-hd-4k-wallpaper-image.jpg" alt="Earth"
+    width="200" id="earthImg">
+
+  <p id="statusMessage">Page loading status will be shown here...</p>
+
+  <script>
+    // ===============================
+    // 1️⃣ DOMContentLoaded Event
+    // ===============================
+
+    // Jab HTML DOM completely parsed ho jaata hai
+    // Yeh tab fire hota hai jab HTML elements ready hote hain, but images, CSS fully load nahi hua hota
+
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log('✅ DOM fully loaded and parsed!');
+      document.getElementById('statusMessage').textContent = '🟡 DOM Loaded (but images may not be loaded yet)';
+    });
+
+    // ===============================
+    // 2️⃣ Window Load Event
+    // ===============================
+
+    // Jab pura page (HTML + CSS + images + scripts) load ho jaata hai tab fire hota hai
+    window.addEventListener('load', function () {
+      console.log('✅ Entire Page Fully Loaded (including images)');
+      document.getElementById('statusMessage').textContent = '✅ Page Fully Loaded with Images!';
+    });
+
+
+
+
+  </script>
+</body>
+
+</html>

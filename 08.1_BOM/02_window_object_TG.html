@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Example</title>
+  <style>
+    /* Basic styling ke liye */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Teen buttons banaye - Google, Yahoo aur Close karne ke liye -->
+  <button id="btn1">Open GOOGLE</button>
+  <button id="btn2">Open Yahoo</button>
+  <button id="btn3">Close Popup</button>
+
+  <script>
+    // Popup window ka reference store karne ke liye
+    let popupWindow = null;
+
+    // Popup window ki properties set karna
+    let features = 'height=600,width=600,left=200,top=200,resizable=yes,scrollbars=yes';
+
+    // Popup kholne ke liye function - URL aur window name leta hai
+    function openPopup(url, windowName) {
+      // Agar popup already khula hai toh use focus karo
+      if (popupWindow && !popupWindow.closed) {
+        popupWindow.focus();
+      } else {
+        // Naya popup window kholo
+        popupWindow = window.open(url, windowName, features);
+
+        // Check karo ki popup block toh nahi hua
+        if (!popupWindow) {
+          alert('Popup block ho gaya! Please allow karo.');
+        }
+      }
+    }
+
+    // Google button par click karne pe
+    document.getElementById('btn1').onclick = () => openPopup('https://www.google.com', 'googleWindow');
+
+    // Yahoo button par click karne pe  
+    document.getElementById('btn2').onclick = () => openPopup('https://www.yahoo.com', 'yahooWindow');
+
+    // Close button par click karne pe
+    document.getElementById('btn3').onclick = () => {
+      // Agar popup khula hai toh band karo
+      if (popupWindow && !popupWindow.closed) {
+        popupWindow.close();
+        popupWindow = null;
+      } else {
+        alert("Koi popup window khula nahi hai!");
+      }
+    };
+
+
+  </script>
+</body>
+
+</html>

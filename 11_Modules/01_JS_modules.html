@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Modules Demo</title>
+</head>
+
+<body>
+  <h1>📦 JavaScript Modules Example</h1>
+  <p>Open console to see module output</p>
+
+  <!-- 
+    🧠 JavaScript Modules Explanation (in Hinglish):
+    
+    JavaScript Modules (ES6 se introduce hua) ek feature hai jisse aap apna code chhote-chhote 
+    reusable parts me divide kar sakte ho. Ye har part ek "module" hota hai.
+
+    ✅ Fayde:
+    - Code clean aur organized rehta hai
+    - Har file ka apna scope hota hai (global pollution nahi hoti)
+    - Reusability badh jaati hai
+    - Large applications easy to manage ho jaati hain
+
+    ✅ Kaise use karte hain:
+    - `export` keyword ka use karke kisi file se function/variable/class export karte hain
+    - `import` keyword se us exported cheez ko doosri file me use karte hain
+
+    ✅ Browser me modules tabhi kaam karte hain jab:
+    - HTML me <script> tag me `type="module"` likha ho
+    - JS files ko server (Live Server ya localhost) ke through run karo 
+      (Direct `file:///` se import work nahi karta due to CORS policy)
+  -->
+
+  <!-- 
+    ✅ Yeh script tag ek module JS file ko load kar raha hai.
+    Jaise hi HTML load hoti hai, browser is module file ko run karta hai.
+
+    📁 03_main.js is your main module file that will import functions 
+        from another module (like 02_mathUtils.js)
+  -->
+  <script type="module" src="./03_main.js"></script>
+</body>
+
+</html>

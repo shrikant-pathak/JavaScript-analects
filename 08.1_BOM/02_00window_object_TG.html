@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Example</title>
+</head>
+
+<body>
+  <button id="btn1">Google</button>
+  <button id="btn2">Yahoo</button>
+  <button id="btn3">Close</button>
+
+  <script>
+    let btn1 = document.getElementById('btn1');
+    let btn2 = document.getElementById('btn2');
+    let btn3 = document.getElementById('btn3');
+
+    let features = 'width=400,height=400';
+    let win = null;
+
+
+
+
+    btn1.addEventListener('click', function () {
+      openPopup('https://www.google.com');
+    });
+
+    btn2.addEventListener('click', function () {
+      openPopup('https://www.yahoo.com');
+    });
+
+    function openPopup(url) {
+      if (win && !win.closed) {
+        // Reuse existing popup
+        win.location.href = url;
+        win.focus();
+      } else {
+        // Open new popup
+        win = window.open(url, 'singlePopup', features);
+      }
+    }
+
+
+    btn3.addEventListener('click', function () {
+      if (win && !win.closed) {
+        win.close();
+        win = null; // reset reference
+      } else {
+        alert('No popup is open.');
+      }
+    });
+  </script>
+</body>
+
+</html>

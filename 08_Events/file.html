@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="">
+        <label for="fname">Enter First Name</label>
+        <input type="text" id="fname" name="fname">
+        <input type="submit" value="Submit" id="submit">
+    </form>
+
+    <script>
+        let x = document.getElementById('submit')
+        x.addEventListener('click', function (e) {
+            e.preventDefault();
+            console.log('Sumit is not behaving like it shpould do')
+        })
+    </script>
+</body>
+
+</html>

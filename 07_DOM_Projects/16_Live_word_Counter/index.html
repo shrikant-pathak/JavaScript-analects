@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Word Counter CA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #8b5ceb;
+        }
+
+        .wrapper {
+            position: absolute;
+            width: 90vmin;
+            transform: translate(-50%, -50%);
+            top: 50%;
+            left: 50%;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 50px 30px 80px 30px;
+            border-radius: 8px;
+            box-shadow: 0px 30px 50px rgba(30, 21, 49, 0.3);
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            outline: none;
+            font-size: 16px;
+            line-height: 28px;
+            color: #0e101a;
+        }
+
+        .count {
+            background-color: #000000;
+            width: 80%;
+            padding: 20px;
+            position: relative;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            border-radius: 5px;
+            box-shadow: 0 20px 40px red;
+        }
+
+        .count p {
+            color: #a0a0c0;
+        }
+
+        .count h5 {
+            color: #a0a0c0;
+            font-size: 32px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="container">
+            <!-- Yeh textarea hai jahan user input karega -->
+            <textarea id="input-textarea" rows="12" placeholder="Start Typing the Words to Count"></textarea>
+        </div>
+
+        <div class="count">
+            <!-- Word count dikhane wala section -->
+            <div>
+                <h5 id="word-count">0</h5>
+                <p>Words</p>
+            </div>
+
+            <!-- Character count dikhane wala section -->
+            <div>
+                <h5 id="charac-count">0</h5>
+                <p>Characters</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // HTML se textarea aur counters ko select kar rahe hai
+        let inputTextArea = document.getElementById("input-textarea");
+        let characCount = document.getElementById("charac-count");
+        let wordCount = document.getElementById("word-count");
+
+        // Jab bhi user kuch type kare, yeh function chalega
+        inputTextArea.addEventListener("input", () => {
+
+            // Character count: total characters count karte hai (including spaces)
+            characCount.textContent = inputTextArea.value.length;
+
+            // Word count:
+            // 1. trim() se aage-piche ke extra space hata rahe hai
+            let txt = inputTextArea.value.trim();
+
+            // 2. Agar input khali hai, toh word count 0 hoga
+            if (txt === "") {
+                wordCount.textContent = 0;
+            } else {
+                // 3. split(/\s+/) se words split ho jaate hai space, tab, newline ke base par
+                // 4. filter(item => item) se empty strings hata rahe hai
+                wordCount.textContent = txt.split(/\s+/).filter(item => item).length;
+            }
+
+            //  🟦 txt.split(/\s+/):
+            // 🔸 split() kya karta hai?
+            // Ek string ko chhote-chhote tukdo (array items) me todta hai.
+            // 🔸 \s+ ka matlab:
+            // Regular Expression (regex) me \s ka matlab space, tab, ya newline hota hai (white-space characters).
+            // Aur + ka matlab "1 ya usse zyada" baar repeat ho sakta hai.
+        });
+    </script>
+
+</body>
+
+</html>

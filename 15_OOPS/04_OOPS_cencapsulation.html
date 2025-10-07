@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encapsulation in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #2980b9;
+            font-size: 2em;
+            margin-top: 30px;
+        }
+
+        p,
+        ul {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: #ecf0f1;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 18px;
+        }
+
+        .example {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-left: 5px solid #2980b9;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .example code {
+            background-color: #fff;
+            color: #34495e;
+            display: block;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 40px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        .note {
+            font-style: italic;
+            color: #8e44ad;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .example {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Encapsulation in JavaScript</h1>
+
+        <h2>What is Encapsulation?</h2>
+        <p>Encapsulation is one of the fundamental principles of Object-Oriented Programming (OOPS). It refers to the
+            bundling of data (properties) and the methods that operate on the data into a single unit or class.
+            Encapsulation also involves restricting access to certain components of an object, which helps prevent the
+            accidental modification of data.</p>
+
+        <h2>How Does Encapsulation Work in JavaScript?</h2>
+        <p>In JavaScript, we can achieve encapsulation by using <strong>private</strong> and <strong>public</strong>
+            members in a class. By default, all properties and methods in a class are public, meaning they can be
+            accessed and modified from outside the class. However, JavaScript provides ways to simulate private members,
+            which can only be accessed from within the class.</p>
+
+        <h2>Example: Encapsulation Using Public and Private Members</h2>
+        <p>Let's see how we can use encapsulation to control access to an object's data by using private properties and
+            public methods.</p>
+
+        <div class="example">
+            <h4>Example: Encapsulation with Public and Private Members</h4>
+            <pre><code>
+class BankAccount {
+    #balance; // Private property (using # syntax)
+    
+    constructor(accountHolder, initialBalance) {
+        this.accountHolder = accountHolder;
+        this.#balance = initialBalance; // Private balance
+    }
+
+    // Public method to deposit money
+    deposit(amount) {
+        if (amount > 0) {
+            this.#balance += amount;
+            console.log(`${this.accountHolder} deposited $${amount}.`);
+        }
+    }
+
+    // Public method to withdraw money
+    withdraw(amount) {
+        if (amount <= this.#balance) {
+            this.#balance -= amount;
+            console.log(`${this.accountHolder} withdrew $${amount}.`);
+        } else {
+            console.log("Insufficient balance.");
+        }
+    }
+
+    // Public method to check balance
+    checkBalance() {
+        return `Your balance is $${this.#balance}.`;
+    }
+}
+
+// Creating an instance of BankAccount
+let account1 = new BankAccount("John Doe", 500);
+
+// Accessing public methods
+account1.deposit(200);
+account1.withdraw(100);
+console.log(account1.checkBalance()); // Output: "Your balance is $600."
+
+// Trying to access private property directly (this will throw an error)
+console.log(account1.#balance); // Error: Private field '#balance' must be declared in an enclosing class.
+            </code></pre>
+            <p class="note">In this example, we used the <code>#balance</code> to simulate a private property in the
+                <code>BankAccount</code> class. The balance can only be modified or accessed through the public methods
+                like <code>deposit()</code>, <code>withdraw()</code>, and <code>checkBalance()</code>.</p>
+        </div>
+
+        <h2>Advantages of Encapsulation</h2>
+        <ul>
+            <li><strong>Data Protection:</strong> Encapsulation allows you to protect an object's internal state by
+                restricting direct access to its properties. This ensures that the data is manipulated only in
+                controlled ways.</li>
+            <li><strong>Code Maintainability:</strong> Encapsulation improves code maintainability by keeping the
+                internal details of an object hidden. This allows you to change the internal logic without affecting
+                other parts of the code that rely on the object.</li>
+            <li><strong>Increased Flexibility:</strong> By controlling access to object data, you can enforce rules and
+                constraints, making your code more flexible and robust.</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>Encapsulation is a powerful concept in JavaScript that allows us to protect the internal data of an object
+            and expose only the necessary functionality. By using encapsulation, we can create more secure,
+            maintainable, and flexible code.</p>
+
+    </div>
+
+</body>
+
+</html>

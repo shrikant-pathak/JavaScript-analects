@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖥️ Screen Object in JavaScript</title>
+</head>
+
+<body>
+    <h1>🖥️ Screen Object Demo</h1>
+
+    <button onclick="showScreenInfo()">Show Screen Info</button>
+
+    <p>📋 Check your console for screen object details</p>
+
+    <script>
+        function showScreenInfo() {
+            console.log("🖥️ screen object:", screen);
+
+            // ➤ Total screen width (pixels)
+            console.log("📏 screen.width:", screen.width); // Example: 1920
+
+            // ➤ Total screen height (pixels)
+            console.log("📏 screen.height:", screen.height); // Example: 1080
+
+            // ➤ Available width for window (excluding taskbar etc.)
+            console.log("📐 screen.availWidth:", screen.availWidth); // Example: 1920
+
+            // ➤ Available height for window
+            console.log("📐 screen.availHeight:", screen.availHeight); // Example: 1040
+
+            // ➤ Color depth (kitne bits har pixel ke liye use hote hain)
+            console.log("🎨 screen.colorDepth:", screen.colorDepth); // Example: 24
+
+            // ➤ Pixel depth (same as color depth in modern browsers)
+            console.log("🧱 screen.pixelDepth:", screen.pixelDepth); // Example: 24
+        }
+    </script>
+</body>
+
+</html>

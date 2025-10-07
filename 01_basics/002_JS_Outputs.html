@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript All-in-One Demo</title>
+
+  <!-- ✅ defer: JavaScript ko tab run karo jab pura HTML load ho jaye -->
+  <!-- Agar aap <script> ko head mein likh rahe ho toh defer zaroor lagao -->
+  <script defer>
+    // -------------------------------------------
+    // 💡 JavaScript Output & Dialogs - Hinglish Comments
+    // -------------------------------------------
+
+    // 1️⃣ alert() - User ko ek popup message show karta hai
+    alert("👋 Hello! JavaScript mein welcome!");
+
+    // 2️⃣ prompt() - User se input lene ke liye popup textbox
+    let userName = prompt("👤 Aapka naam kya hai?");
+
+    // 3️⃣ confirm() - Yes/No type confirmation dialog
+    let wantsToContinue = confirm("✅ Kya aap aage badhna chahte ho?");
+
+    // 4️⃣ document.write() - Webpage par text ya HTML likhne ke liye (sirf demo ke liye)
+    if (wantsToContinue) {
+      document.write("<h2>👋 Hello " + userName + ", welcome to our page!</h2>");
+    } else {
+      document.write("<h2>❌ Aapne continue nahi kiya. Goodbye!</h2>");
+    }
+
+    // 5️⃣ console.log() - Developer tools ke console mein message show karta hai
+    console.log("👤 User Name: " + userName);
+    console.log("✅ Wants to Continue: " + wantsToContinue);
+
+    // -------------------------------------------
+    // 🔍 Summary:
+    // alert()       => Info ya warning dena
+    // prompt()      => User se input lena
+    // confirm()     => OK/Cancel decision lena
+    // document.write() => Webpage par likhna (demo purpose)
+    // console.log() => Developer debugging ke liye output
+    // -------------------------------------------
+  </script>
+</head>
+
+<body>
+  <h1>🧠 JavaScript All-in-One Demo (With Hinglish Comments)</h1>
+  <p>🔄 Page ko refresh karo alerts, inputs aur console dekhne ke liye.</p>
+  <p>🔧 Developer Tools (Inspect → Console) mein output bhi check karo.</p>
+</body>
+
+</html>

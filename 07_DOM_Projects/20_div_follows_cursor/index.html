@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>The Circle Follows Cursor</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            height: 100vh;
+            background: linear-gradient(blue, black); 
+        }
+
+        #my-div {
+            width: 3em;
+            height: 3em;
+            background-color: white; 
+            border-radius: 50%; 
+            position: absolute; /* Position free kar dete hai (top, left se control hoga) */
+            transform: translate(-50%, -50%); /* Center se exact position set karta hai */
+            box-shadow: 10px 10px 20px rgba(16, 0, 54, 1); /* Soft shadow deta hai */
+            pointer-events: none;/* Mouse circle ke upar jaaye tab bhi events kaam karein */
+            transition: 0.1s ease-out; /* Smooth transition jab circle move kare */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="my-div"></div> 
+
+    <script>
+        const myDiv = document.getElementById("my-div"); // Circle element ko JS me laa rahe hain
+
+        // Function check karta hai ki device touch screen hai ya nahi
+        function isTouchDevice() {
+            try {
+                document.createEvent("TouchEvent"); // Try to create a touch event
+                return true; // Agar ban gaya to touch device hai
+            } catch (e) {
+                return false; // Agar error aayi to normal (mouse) device hai
+            }
+        }
+
+        // Ye function mouse ya touch move hone par call hota hai
+        const move = (e) => {
+            let x, y;
+
+            try {
+                // Agar touch device nahi hai to mouse ka X-Y use karo
+                // Agar touch device hai to finger ke X-Y use karo
+                x = !isTouchDevice() ? e.pageX : e.touches[0].pageX;
+                y = !isTouchDevice() ? e.pageY : e.touches[0].pageY;
+
+                // Circle ki position update karo
+                myDiv.style.left = x + "px";
+                myDiv.style.top = y + "px";
+            } catch (error) {
+                console.error("Error getting coordinates", error); // Error console me print kar do
+            }
+        };
+
+        // Jab mouse move kare to 'move' function call ho
+        document.addEventListener("mousemove", move);
+
+        // Jab finger screen par move kare to 'move' function call ho
+        document.addEventListener("touchmove", move);
+    </script>
+</body>
+
+</html>

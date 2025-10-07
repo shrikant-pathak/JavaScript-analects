@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Basics in JavaScript</title>
+</head>
+
+<body style="background-color: #414141; color: aliceblue;">
+  <h2>Event Basics in JavaScript</h2>
+
+  <p>JavaScript mein events ko handle karna ek basic concept hai. Jab hum kisi element ke saath koi action perform karte
+    hain (jaise click, hover, keypress), toh ek event trigger hota hai. Aaj hum basic events ko samjhenge.</p>
+
+  <!-- Button and Input for demonstration -->
+  <button id="basicEventButton">Click Me</button>
+  <button id="removeClickEvent">Remove Click Event</button> <!-- New Button to remove event listener -->
+
+  <br><br><br>
+
+  <input type="text" id="textInput" placeholder="Type something...">
+
+  <br><br>
+
+  <img src="image.png" id="earthImg" alt="Sample Image" style="width: 150px;">
+
+  <h3>Explanation</h3>
+  <p>
+    1. Jab button ko click karte hain, tab ek "click" event trigger hota hai aur ek alert box show hota hai.
+    <br>
+    2. Jab input field mein type karte hain, toh "input" event trigger hota hai aur console mein ek message print hota
+    hai.
+    <br>
+    3. Jab image ke upar mouse le jaate hain, toh "mouseover" event trigger hota hai aur console mein message print hota
+    hai.
+    <br>
+    4. "Remove Click Event" button click karne ke baad original button ka event listener remove ho jaata hai.
+  </p>
+
+  <script>
+    // 1. Simple Click Event
+    function handleButtonClick() {
+      alert('Button Clicked!');
+    }
+
+    // Event Listener ko attach karte hain
+    const button = document.getElementById('basicEventButton');
+    button.addEventListener('click', handleButtonClick);
+
+    // 2. Input Event
+    document.getElementById('textInput').addEventListener('input', function (e) {
+      console.log('You typed something!');
+    });
+
+    // 3. Mouseover Event
+    document.getElementById('earthImg').addEventListener('mouseover', function () {
+      console.log('Mouse is Hovering over the Image');
+    });
+
+    // 4. Remove Event Listener Example
+    // Jab second button par click hoga, tab first button se click event hata diya jaayega
+    document.getElementById('removeClickEvent').addEventListener('click', function () {
+      button.removeEventListener('click', handleButtonClick);
+      alert('Click Event Removed from "Click Me" button!');
+    });
+  </script>
+
+</body>
+
+</html>

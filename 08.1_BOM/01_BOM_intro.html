@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Window Object</title>
+</head>
+
+<body>
+  <h1>BOM intro</h1>
+  <p>All global objects are properties of the window object</p>
+  <p>All global functions are methods of the window object</p>
+  <p>All functions are methods of the global object and all variables are properties of window</p>
+
+  <script>
+    // ===============================
+    // 💡 window object introduction
+    // ===============================
+
+    // ➤ Global variable banayi
+    var x = "Hello World!";
+    let m = "Hello World!"; // let is also a global variable but it will not work as a window object property
+
+    // ➤ Global variable ko window.x se access kiya
+    // ➤ Kyunki global variables window object ke andar property ban jaate hain
+    console.log(window.x); // Output: Hello World!
+
+    // ➤ Global function banaya
+    function myFunction() {
+      console.log("Hello World How are you!");
+    }
+
+    // ➤ window object ke through function call kiya
+    // ➤ Global function => window object ka method hota hai
+    window.myFunction(); // Output: Hello World How are you!
+
+    // ➤ Note:
+    // ✅ Global variables => window ke andar *properties* hoti hain
+    // ✅ Global functions => window ke andar *methods* hote hain
+
+    // ➤ Isliye hum bina window. likhe bhi function ya variable ko call kar sakte hain
+    // ➤ Kyunki woh already window object ke andar maujood hote hain
+    myFunction(); // works fine
+    console.log(x); // works fine
+
+    // ===============================
+    // 💡 Extra: window object ke kuch common methods/properties
+    // ===============================
+    // alert(), prompt(), confirm() => ye sab bhi window object ke part hote hain
+    alert("This is a window alert!"); // window.alert() bhi likh sakte ho
+    let name = prompt("What is your name?");
+    let sure = confirm("Are you sure?");
+
+    console.log("Name:", name);
+    console.log("Confirmation:", sure);
+  </script>
+</body>
+
+</html>

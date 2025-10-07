@@ -1,0 +1,116 @@
+-- Create 3 tables
+
+    CREATE DATABASE IF NOT EXISTS usercourses;
+    USE usercourses;
+
+-- • users table
+
+    CREATE TABLE users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100),
+        email VARCHAR(100)
+    );
+
+    INSERT INTO USERS (name, email) VALUES ("Rahul", "rahul@gmail.com"), ("Khushi:, "khushi@gmail.com), ("Palash", "palash@gmail.com");
+
+-- • ⁠courses table
+
+    CREATE TABLE courses (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        courseName VARCHAR(100)
+    );
+
+    INSERT INTO courses (courseName) VALUES ("Maths", "Biology", "Chemistry");
+
+-- • ⁠user_course
+
+    CREATE TABLE user_course (
+        id INT AUTO_INCREMENT PRIMARY KEY
+        user_id INT,
+        course_id INT,
+        course_status VARCHAR(100),
+        enrolled_at TIMESTAMP
+    );
+
+    INSERT INTO user_course (user_id, course_id, course_status, enrolled_at) VALUES ("1", "1", "enrolled", "10-01-2025"), ("1", "2", "completed", "15-02-2025"), ("1", "3", "enrolled", "10-01-2025"), ("2", "2", "enrolled", "20-03-2025"), ("2", "3", "completed", "01-06-2025");
+
+-- 1. List all users with the courses they are enrolled in
+
+    SELECT u.name, c.course_name
+    FROM users AS u, courses AS c, user_course AS uc
+    WHERE u.id = uc.user_id AND c.id = uc.course_id; 
+
+SELECT u.name , c.course_name FROM users as u LEFT JOIN user_course as uc on uc.user_id = u.id LEFT JOIN course as c on c.id = uc.course_id;
+
+-- 2. ⁠Find all users who are not enrolled in any course
+
+    SELECT u.name
+    FROM users AS uc
+    WHERE u.id NOT IN (SELECT user_id FROM user_course);
+
+-- 3. ⁠List all courses with the number of users enrolled
+
+  SELECT course_name, users.name FROM course, user_course, users WHERE course.id = user_course.course_id AND users.id = user_course.user_id ORDER BY course_name;
+
+
+#Joining
+SELECT course_name,users.name FROM course LEFT JOIN user_course AS uc ON uc.course_id = course.id LEFT JOIN users ON users.id = uc.user_id;
+
+
+-- 4. ⁠Find users enrolled in a specific course
+
+    SELECT users.name
+    FROM users, user_course
+    WHERE users.id IN user_course.user_id
+
+-- 5. ⁠Find users who have completed a course (status = 'completed')
+
+    SELECT user.name, user_course.status AS course_status
+    FROM users, user_course
+    WHERE users.id = user_course.user_id AND user_course.status = "completed";
+
+-- 6. ⁠Show users and count of courses they are enrolled in
+
+    SELECT users.name, COUNT(*) AS course_count
+    FROM users, user_course
+    WHERE users.id = user_course.user_id
+
+-- 7. ⁠List courses that have no users enrolled
+
+    SELECT courses.course_name 
+    FROM courses, user_course
+    WHERE courses.id NOT IN (SELECT course_id FROM user_course);
+
+-- 8. ⁠Show user emails and the course titles they are enrolled in
+
+    SELECT u.email, c.course_name
+    FROM users AS u, courses AS c, user_course AS uc
+    WHERE u.id = uc.user_id AND c.id = uc.course_id;
+
+-- 9. ⁠Get the most recent course each user enrolled in
+
+
+
+-- 10. ⁠List users and number of courses completed
+
+    SELECT u.name, COUNT(*) AS courses_completed
+    FROM users AS u, user_course AS uc
+    WHERE u.id = uc.user_id AND uc.status = "completed";
+
+-- 11. ⁠Find users enrolled after a certain date
+
+    SELECT u.name, c.course_name
+    FROM users AS u, courses AS c, user_course AS uc
+    WHERE u.id = uc.user_id AND c.id = uc.course_id AND uc.enrolled_at > "15-02-2025";
+
+-- 12. ⁠Find which user is enrolled in the most courses
+
+    
+
+-- 13. ⁠Find users who are enrolled in more than one course
+
+
+-- 14. ⁠Get the list of courses a user hasn’t enrolled in
+
+
+-- 15. ⁠List users who have enrolled in all courses

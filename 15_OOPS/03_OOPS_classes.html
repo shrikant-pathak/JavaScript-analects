@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #2980b9;
+            font-size: 2em;
+            margin-top: 30px;
+        }
+
+        p,
+        ul {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: #ecf0f1;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 18px;
+        }
+
+        .example {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-left: 5px solid #2980b9;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .example code {
+            background-color: #fff;
+            color: #34495e;
+            display: block;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 40px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        .note {
+            font-style: italic;
+            color: #8e44ad;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .example {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Classes in JavaScript</h1>
+
+        <h2>What is a Class?</h2>
+        <p>In JavaScript, a class is a blueprint for creating objects with shared properties and methods. It is a more
+            structured way to define objects and manage data, and it simplifies the process of object creation and
+            inheritance (which we will not cover here).</p>
+
+        <h2>Defining a Class</h2>
+        <p>Classes in JavaScript are defined using the <code>class</code> keyword. A class typically contains:</p>
+        <ul>
+            <li><strong>Constructor:</strong> A special method for creating and initializing objects created from the
+                class.</li>
+            <li><strong>Methods:</strong> Functions that belong to the class, used to define behaviors for the objects
+                created from the class.</li>
+        </ul>
+
+        <div class="example">
+            <h4>Example: Defining a Simple Class</h4>
+            <pre><code>
+class Person {
+    constructor(firstName, lastName, age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+    }
+
+    greet() {
+        return `Hello, I am ${this.firstName} ${this.lastName} and I am ${this.age} years old.`;
+    }
+}
+
+// Creating instances of the class
+let person1 = new Person("John", "Doe", 30);
+let person2 = new Person("Jane", "Smith", 28);
+
+console.log(person1.greet());  // Output: "Hello, I am John Doe and I am 30 years old."
+console.log(person2.greet());  // Output: "Hello, I am Jane Smith and I am 28 years old."
+            </code></pre>
+            <p class="note">In this example, we define a class called <code>Person</code> with a
+                <code>constructor</code> and a <code>greet</code> method that returns a greeting message.</p>
+        </div>
+
+        <h2>Creating Instances of a Class</h2>
+        <p>To create an object (an instance) from a class, we use the <code>new</code> keyword followed by the class
+            name.</p>
+
+        <div class="example">
+            <h4>Example: Creating Objects from a Class</h4>
+            <pre><code>
+// Create new objects from the Person class
+let person1 = new Person("John", "Doe", 30);
+let person2 = new Person("Jane", "Smith", 28);
+
+console.log(person1);  // Output: Person { firstName: 'John', lastName: 'Doe', age: 30 }
+console.log(person2);  // Output: Person { firstName: 'Jane', lastName: 'Smith', age: 28 }
+            </code></pre>
+            <p class="note">We create new instances of the <code>Person</code> class using <code>new</code>, passing the
+                necessary arguments to the constructor.</p>
+        </div>
+
+        <h2>Methods in a Class</h2>
+        <p>Methods are functions defined inside a class. These methods are used to define behaviors that all instances
+            of the class can share. In the previous example, <code>greet()</code> is a method that all instances of
+            <code>Person</code> can call.</p>
+
+        <div class="example">
+            <h4>Example: Using Methods</h4>
+            <pre><code>
+class Person {
+    constructor(firstName, lastName, age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+    }
+
+    greet() {
+        return `Hello, I am ${this.firstName} ${this.lastName}.`;
+    }
+}
+
+// Creating an object
+let person1 = new Person("John", "Doe", 30);
+
+console.log(person1.greet());  // Output: "Hello, I am John Doe."
+            </code></pre>
+            <p class="note">The <code>greet()</code> method can be called on any object created from the
+                <code>Person</code> class.</p>
+        </div>
+
+        <h2>Conclusion</h2>
+        <p>Classes in JavaScript provide a powerful way to define and organize objects. With the <code>class</code>
+            syntax, you can define properties and methods that are shared across all instances of the class. This
+            structured approach makes your code more maintainable and easier to understand.</p>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Mouse Events</title>
+  <style>
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      margin: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Mouse Events Demo</h2>
+  <p>Console khol kar events ka output dekho (Right-click → Inspect → Console)</p>
+
+  <div id="box"></div>
+
+  <script>
+
+
+
+
+
+    let box = document.getElementById('box');
+
+    // // 🔴 1. click - Jab mouse se single click hota hai
+    // box.addEventListener('click', function () {
+    //   console.log("🖱️ Click event triggered");
+    //   alert("Box Clicked!");
+    // });
+
+
+
+    // // 🟡 2. dblclick - Jab user double-click karta hai
+    // box.addEventListener('dblclick', function () {
+    //   console.log("🖱️ Double Click Detected!");
+    //   alert("Double Clicked!");
+    // });
+
+    // 🟢 3. mouseenter - Jab mouse box ke upar enter karta hai (once, doesn't repeat)
+    box.addEventListener('mouseenter', function () {
+      console.log("🐭 Mouse Entered the Box");
+      box.style.backgroundColor = "green"; // Background green kar diya
+
+    });
+
+    // 🔵 4. mouseleave - Jab mouse box se bahar jaata hai
+    box.addEventListener('mouseleave', function () {
+      console.log("🐭 Mouse Left the Box");
+      box.style.backgroundColor = "yellow"; // Wapas red kar diya
+    });
+
+    // 🟣 5. mousemove - Jab box ke andar mouse move karta hai
+    box.addEventListener('mousemove', function (e) {
+      console.log(`📍 Mouse Moving inside Box at X:${e.offsetX}, Y:${e.offsetY}`);
+    });
+
+    // // 🟤 6. mousedown - Jab mouse ka button press hota hai (but not released yet)
+    // box.addEventListener('mousedown', function () {
+    //   console.log("👇 Mouse Button Down");
+    //   box.style.border = "3px solid green";
+    // });
+
+    // // ⚫ 7. mouseup - Jab mouse button release hota hai
+    // box.addEventListener('mouseup', function () {
+    //   console.log("👆 Mouse Button Released");
+    //   box.style.border = "none";
+    // });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch API Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #333;
+            background-color: #f9f9f9;
+        }
+
+        table {
+            margin-top: 40px;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Fetch API Example</h1>
+
+    <!-- Button jispe click karne pe request bhejenge -->
+    <button onclick="loadData()">Fetch Data</button>
+
+    <!-- Yahan API se aaya data show hoga -->
+    <div id="output">Data will appear here...</div>
+
+    <script>
+        // 👇 Function jo Fetch API se data fetch karega
+        function loadData() {
+            // 1️⃣ Fetch API se GET request bhejna
+            fetch("https://jsonplaceholder.typicode.com/posts/2").then(response => {
+                // 2️⃣ Check karte hain agar response OK hai
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();  // 3️⃣ JSON data parse karte hain
+            })
+                .then(data => {
+                    // 4️⃣ Data ko HTML mein display karte hain
+                    document.getElementById("output").innerHTML = `
+            <h3>Title:</h3>
+            <p>${data.title}</p>
+            <h4>Body:</h4>
+            <p>${data.body}</p>
+          `;
+                })
+                .catch(error => {
+                    // 5️⃣ Agar koi error aaye toh user ko batayein
+                    document.getElementById("output").innerHTML = "❌ Failed to load data: " + error.message;
+                });
+        }
+    </script>
+
+    <!-- ℹ️ Table: Fetch API Response Codes -->
+    <h2>📖 Fetch API Response Status Codes</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Status Code</th>
+                <th>Meaning (Hinglish)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>200</td>
+                <td>✅ OK – Request successfully complete ho gaya.</td>
+            </tr>
+            <tr>
+                <td>404</td>
+                <td>❌ Not Found – Jo resource aap mang rahe ho, wo server pe nahi mila.</td>
+            </tr>
+            <tr>
+                <td>500</td>
+                <td>❌ Internal Server Error – Server ke andar kuch galti ho gayi.</td>
+            </tr>
+            <tr>
+                <td>403</td>
+                <td>🚫 Forbidden – Aapko access allowed nahi hai.</td>
+            </tr>
+            <tr>
+                <td>401</td>
+                <td>🔒 Unauthorized – Aapko login/authentication chahiye.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>

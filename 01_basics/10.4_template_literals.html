@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Literals Example</title>
+</head>
+
+<body>
+
+    <script>
+        // ✅ Normal string with single quote
+        let name = 'Rahul';  // Yaha 'Rahul' ek normal string hai single quote ke andar
+
+        // ✅ Normal number variable
+        let age = 20;
+
+        // ✅ Template literal using backtick (`` ` ``)
+        // Isme hum string ke andar variable ko ${} ke through inject kar sakte hain
+        console.log(`Hello ${name}, you are ${age} years old`);
+
+        // 🔽 Multiline string using backtick
+        // Backtick se likhne se line break automatic aata hai, jaise likhte ho waise hi format preserve hota hai
+        let myDetail = `Meghraj Hamade
+29
+Male
+Pune   411014
+Maharashtra
+India`;
+
+        // ✅ Console mein multiline string print karna
+        console.log(myDetail);
+
+        // 🔁 Compare: Agar hum normal single/double quote use karte to \n lagana padta:
+        let altDetail = "Meghraj Hamade\n29\nMale\nPune   411014\nMaharashtra\nIndia";
+        console.log(altDetail);  // Format toot jaata, readability kam hoti
+
+        // ✅ Expression bhi chalayenge template literal ke andar:
+        let marks = 80;
+        console.log(`Rahul scored ${marks} marks, and he is ${marks >= 35 ? "Passed" : "Failed"}`);
+        // ${} ke andar ternary operator bhi laga sakte ho
+    </script>
+
+</body>
+
+</html>

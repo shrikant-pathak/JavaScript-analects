@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 Location Object in JavaScript</title>
+</head>
+
+<body>
+
+    <p id="imppara">Lorem ipsum dolor sit amet consectetur adipisicing elit. Error, expedita?</p>
+
+    <h1>🌐 Location Object Demo</h1>
+
+    <button onclick="redirectToGoogle()">Redirect to Google (href)</button>
+    <button onclick="assignNewURL()">Redirect using assign()</button>
+    <button onclick="replaceURL()">Redirect using replace()</button>
+    <button onclick="reloadPage()">Reload Page</button>
+
+    <p>Check the console for output of <code>window.location</code> properties.</p>
+
+    <script>
+        let x = document.getElementsByTagName("imppara");
+        x.addEventListener('click', function (e) {
+            x.style.color = 'red';
+            x.style.fontSize = '60px';
+        })
+
+
+        // 🔄 1. Yeh function simple redirect karta hai by setting window.location.href
+        function redirectToGoogle() {
+            window.location.href = "https://www.google.com";
+        }
+
+        // 🔁 2. assign() bhi redirect karta hai, lekin browser ke history me current page save hota hai
+        // Matlab: back button se wapas aa sakte ho
+        function assignNewURL() {
+            window.location.assign("https://www.google.com");
+        }
+
+        // 🚫 3. replace() bhi redirect karta hai lekin yeh current page ko replace kar deta hai
+        // Matlab: back button se wapas nahi aa sakte
+        function replaceURL() {
+            window.location.replace("https://www.google.com");
+        }
+
+        // 🔃 4. reload() current page ko dubara load karta hai
+        function reloadPage() {
+            window.location.reload(); // Default: cache use karega
+            // window.location.reload(true); // Force reload without cache (Deprecated in modern browsers)
+        }
+
+        // ✅ Properties of window.location (console me print hoga)
+        console.log("🌐 window.location object:", window.location);
+
+        // 📍 Current full URL
+        console.log("➡️ href:", window.location.href);
+
+        // 🔤 Hostname + Port
+        console.log("🏠 host:", window.location.host);
+
+        // 🔤 Sirf domain name
+        console.log("🔗 hostname:", window.location.hostname);
+
+        // 🛣️ Pathname (file ya route ka part)
+        console.log("📁 pathname:", window.location.pathname);
+
+        // 🔒 Protocol (http/https)
+        console.log("📡 protocol:", window.location.protocol);
+
+        // 🔢 Port (agar specified ho to)
+        console.log("🔢 port:", window.location.port);
+
+        // ❓ Query string (jaise ?id=123)
+        console.log("🔍 search:", window.location.search);
+
+        // # Hash fragment (jaise #section1)
+        console.log("🔖 hash:", window.location.hash);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analog Watch</title>
+
+  <style>
+    /* Default margin/padding hata rahe hain aur box-sizing border-box kar rahe hain */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body ko full height de rahe hain aur background me gradient diya gaya hai */
+    body {
+      height: 100vh;
+      background-image: linear-gradient(to bottom, red, black); /* red se black gradient background */
+    }
+
+    /* Clock container design */
+    .clock {
+      background: #16191e; /* dark background for clock */
+      height: 320px;
+      width: 320px;
+      position: absolute; /* center karne ke liye absolute + transform use kiya gaya hai */
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); /* center me exact lane ke liye */
+      box-sizing: content-box;
+      border-radius: 50%; /* circle shape */
+      border: 15px solid #242931; /* outer border of clock */
+      box-shadow: 15px 15px 35px rgba(0, 0, 0, 0.2); /* shadow for depth effect */
+      inset: 0 0 30px white; /* white inner glow (optional, can remove if needed) */
+    }
+
+    /* Clock image (face/dial) ka position */
+    img {
+      position: relative; /* image clock ke andar show hoga */
+    }
+
+    /* Common styling for all hands (hour, minute, second) */
+    .hand {
+      position: absolute;
+      background-color: #ffffff; /* default white color */
+      margin: auto;
+      left: 0;
+      right: 0;
+      border-radius: 5px;
+      transform-origin: bottom; /* hands bottom se rotate karengi */
+    }
+
+    /* Hour hand ki styling */
+    .hour {
+      height: 60px; /* height = length of hand */
+      width: 10px; /* width = thickness */
+      top: 100px; /* top se itna niche se start karegi */
+      background-color: red; /* hour hand ka color red */
+    }
+
+    /* Minute hand ki styling */
+    .minute {
+      height: 80px;
+      width: 5px;
+      top: 80px;
+    }
+
+    /* Seconds hand ki styling */
+    .seconds {
+      height: 90px;
+      width: 3px;
+      top: 70px;
+      background-color: rgb(0, 213, 255); /* cyan-blue color */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Clock ka outer container -->
+  <div class="clock">
+
+    <!-- Hour, Minute, Seconds hands -->
+    <div class="hour hand" id="hour"></div>
+    <div class="minute hand" id="minute"></div>
+    <div class="seconds hand" id="seconds"></div>
+
+    <!-- Clock face image -->
+    <img src="clock template.svg" alt="clock">
+
+  </div>
+
+  <script>
+    // Hands ko select kar rahe hain by unke IDs
+    let hour = document.getElementById('hour');
+    let minute = document.getElementById('minute');
+    let seconds = document.getElementById('seconds');
+
+    // Function har 1 second me chalega (1000ms = 1s)
+    let set_clock = setInterval(() => {
+      let date_now = new Date(); // current system date/time le rahe hain
+
+      let hr = date_now.getHours();    // current hour
+      let min = date_now.getMinutes(); // current minute
+      let sec = date_now.getSeconds(); // current second
+
+      /*
+        Analog clock me:
+        - 1 ghanta = 30° => 12 hr * 30° = 360°
+        - 1 minute = 6° => 60 min * 6° = 360°
+        - 1 second = 6° => 60 sec * 6° = 360°
+      */
+
+      // Hour hand thoda aur smooth ghoomti hai (depends on minute bhi)
+      let calc_hr = (hr * 30) + (min / 2);
+
+      // Minute hand thoda aur smooth ghoomti hai (depends on second bhi)
+      let calc_min = (min * 6) + (sec / 10);
+
+      // Second hand = sec * 6 degree
+      let calc_sec = sec * 6;
+
+      // Hands ko rotate kar rahe hain using CSS transform
+      hour.style.transform = `rotate(${calc_hr}deg)`;
+      minute.style.transform = `rotate(${calc_min}deg)`;
+      seconds.style.transform = `rotate(${calc_sec}deg)`;
+    }, 1000);
+  </script>
+</body>
+
+</html>

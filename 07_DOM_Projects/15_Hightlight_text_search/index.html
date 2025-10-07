@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlight Text Search</title>
+  <style>
+    /* Google Fonts Import */
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap');
+
+    /* Global Reset and Font Apply */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Rubik", sans-serif;
+      /* Stylish and clean font */
+    }
+
+    /* Body styling - center content vertically using flex */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(black, white);
+      /* Gradient background */
+      display: flex;
+      justify-content: center;
+      /* Center horizontally */
+      align-items: center;
+      /* Start from top (better on mobile) */
+      padding: 40px 20px;
+    }
+
+    /* Main box container */
+    .container {
+      width: 100%;
+      max-width: 750px;
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+      /* Soft shadow */
+    }
+
+    /* Wrapper - space between elements */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      /* Space between input, button, and paragraph */
+    }
+
+    /* Search input style */
+    #text-to-search {
+      padding: 15px 15px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      transition: 0.3s;
+    }
+
+    /* Focus effect - orange border */
+    #text-to-search:focus {
+      border-color: orange;
+      box-shadow: 0 0 5px orange;
+    }
+
+    /* Button styling */
+    button {
+      padding: 12px;
+      background: orange;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Button hover effect */
+    button:hover {
+      background: red;
+    }
+
+    /* Paragraph text */
+    #paragraph {
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      border: 1px solid black;
+      border-radius: 4px;
+      padding: 10px;
+      color: white;
+      text-shadow: 2px 2px 9px black;
+    }
+
+    /* Responsive adjustment for small screens */
+    @media (max-width: 500px) {
+
+      #text-to-search,
+      button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="wrapper">
+      <h1>Text Search and Highlight</h1>
+      <!-- Text input for search -->
+      <input type="text" id="text-to-search" placeholder="Enter text to search..." />
+
+      <!-- Search button -->
+      <button onclick="search()">Search</button>
+
+      <!-- Paragraph to highlight -->
+      <p id="paragraph">
+        Work is work, and no matter how much you work, the work never really ends. People talk about balance, but
+        balance is hard when work becomes life and life becomes work. Sometimes you work because you love the work, and
+        sometimes you work because you have no choice but to work. Even when you're tired of work, there's more work
+        waiting. The mind works, the hands work, the clock works — everything around you seems to work, and expects you
+        to work too. You take breaks from work, only to return to more wosrk. You finish one task, and another task takes
+        its place. Work piles up, thoughts pile up, and stress from work adds to the weight. Yet in that work, there’s
+        meaning. In that work, there’s growth. In that work, there’s money, purpose, and sometimes joy. People complain
+        about work, yet seek work when there’s none. Work teaches, work challenges, and work rewards. Not all work is
+        paid, but all work has value. Whether it’s home work, office work, or heart work — it’s still work. You can love
+        your work or hate your work, but work continues. The key is to find the kind of work that works for you. Because
+        when your work works for you, it no longer feels like just work.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Search function call on button click
+    function search() {
+      // Input se text lete hai
+      let textToSearch = document.getElementById("text-to-search").value;
+
+      // Paragraph jisme highlight karna hai
+      let paragraph = document.getElementById("paragraph");
+      
+      // Yeh code user ke search text ko paragraph me highlight karta hai.
+      // 1. Pehle, user ke input (textToSearch) me agar koi special characters hai (jaise *, +, ?, etc.),
+      //    toh unko escape karte hai taki regex banate waqt error na aaye.
+      // 2. Fir ek regular expression (pattern) banate hai, jisme 'g' (global) aur 'i' (case-insensitive) flags use hote hai.
+      //    - 'g' se poore paragraph me har jagah match hoga.
+      //     - 'i' se capital/small letter ka farq nahi padega.
+      // 3. paragraph ke textContent me jitni bhi jagah user ka search text milega,
+      //    un sabko <mark> tag ke andar wrap kar dete hai.
+      //    - <mark> tag se text highlight ho jata hai (usually yellow background).
+      //   - replace function har match ke liye <mark> tag return karta hai.
+      
+
+      // Special characters ko escape karte hai (regex errors avoid karne ke liye)
+      textToSearch = textToSearch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      // Regular expression banate hai 'gi' se => g = global, i = case insensitive
+      let pattern = new RegExp(textToSearch, "gi");
+
+      // paragraph ke content me match hone wale text ko <mark> se wrap kar dete hai
+      paragraph.innerHTML = paragraph.textContent.replace(pattern, (match) => {
+        return `<mark>${match}</mark>`;
+      });
+    }
+  </script>
+</body>
+
+</html>

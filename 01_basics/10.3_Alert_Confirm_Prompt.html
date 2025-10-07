@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>alert(), prompt(), confirm() Examples</title>
+</head>
+
+<body>
+  <h2>JavaScript Dialogs: alert(), prompt(), confirm()</h2>
+  <button onclick="showAlert()">🔔 Show Alert</button>
+  <button onclick="showFruits()">🍎 Show Fruits with Alert</button>
+  <button onclick="askName()">📝 Prompt Name</button>
+  <button onclick="askAge()">🎂 Prompt Age</button>
+  <button onclick="enterFriends()">👬 Add Friends</button>
+  <button onclick="confirmExit()">❗ Confirm Exit</button>
+  <button onclick="deleteItem()">🗑️ Delete Item</button>
+
+  <script>
+    // ==================================================
+    // 1️⃣ ALERT() - User ko sirf ek message show karta hai
+    // ==================================================
+    function showAlert() {
+      alert("Welcome to our website!");  // Simple alert
+    }
+
+    function showFruits() {
+      let fruits = ["Apple", "Banana", "Mango"];
+      for (let i = 0; i < fruits.length; i++) {
+        alert("Fruit #" + (i + 1) + ": " + fruits[i]);
+      }
+    }
+
+    // ==================================================
+    // 2️⃣ PROMPT() - User se input lene ke liye use hota hai
+    // ==================================================
+    function askName() {
+      let userName = prompt("What is your name?");
+      alert("Hello " + userName + ", welcome!");
+    }
+
+    function askAge() {
+      let age = prompt("Aapki age kya hai?");
+      alert("Aapki age hai: " + age);
+    }
+
+    function enterFriends() {
+      let friends = [];
+      for (let i = 0; i < 3; i++) {
+        let name = prompt("Enter friend name #" + (i + 1));
+        friends.push(name);
+      }
+      alert("Aapke friends: " + friends.join(", "));
+    }
+
+    // ==================================================
+    // 3️⃣ CONFIRM() - User se OK ya Cancel ka response leta hai
+    // ==================================================
+    function confirmExit() {
+      let isSure = confirm("Kya aap sure ho ki aap exit karna chahte ho?");
+      if (isSure) {
+        alert("You chose to exit.");
+      } else {
+        alert("You chose to stay.");
+      }
+    }
+
+    function deleteItem() {
+      let products = ["Mobile", "Laptop", "Tablet"];
+      let index = prompt("Kaunsa product delete karna chahte ho? (0, 1, 2)");
+      if (index >= 0 && index < products.length) {
+        if (confirm("Kya aap sure ho ki aap " + products[index] + " ko delete karna chahte ho?")) {
+          products.splice(index, 1);  // Item remove karo
+          alert("Delete ho gaya. Bacha hua list: " + products.join(", "));
+        } else {
+          alert("Kuch bhi delete nahi hua.");
+        }
+      } else {
+        alert("Invalid index diya gaya.");
+      }
+    }
+
+    // Prompt with Default Value
+    /**
+     * Asks the user for their name and displays a personalized greeting.
+     */
+    function askNameWithDefault() {
+      const defaultValue = "Guest";
+      const userName = prompt(`What is your name?`, defaultValue);
+      alert(`Hello ${userName}, welcome!`);
+    }
+    askNameWithDefault();
+
+
+    let response = confirm("Are you Sure , You want to Delete ?");
+    if (response) {
+      document.write("It is Deleted")
+    } else {
+      document.write("It is Not Deleted")
+    }
+
+
+  </script>
+</body>
+
+</html>

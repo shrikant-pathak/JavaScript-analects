@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>setTimeout and setInterval Example</title>
+</head>
+
+<body>
+  <!-- <h1>⏱ setTimeout and setInterval Demo</h1> -->
+
+  <p id="message">⏳ This message will change after 3 seconds.</p>
+  <p id="counter">🔢 Counter: 0</p>
+
+  <script>
+    // ✅ Using setTimeout to change the message style after 3 seconds
+    let x = setTimeout(function () {
+      const messagePara = document.getElementById("message");
+      messagePara.style.color = "red";
+      messagePara.style.fontSize = "30px";
+      messagePara.innerText = "✅ Message changed after 3 seconds!";
+    }, 3000); // 3000 ms = 3 seconds
+
+
+
+
+
+    // ✅ Using setInterval to increment the counter every 1 second
+    let counter = 50;
+    setInterval(function () {
+      counter++;
+      document.getElementById("counter").innerText = "🔢 Counter: " + counter;
+
+    }, 1000); // 1000 ms = 1 second
+
+
+
+  </script>
+</body>
+
+</html>

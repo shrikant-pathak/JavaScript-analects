@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #btn {
+      background-color: blue;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    #mainDIV {
+      background-color: aqua;
+    }
+  </style>
+</head>
+
+<body id="mainDIV">
+  <button id="btn">Send Data</button>
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi molestiae vero deserunt, eos porro unde veritatis
+    obcaecati. Dolor fugiat ipsa quos culpa, vel aliquid ducimus nesciunt nulla repellat natus hic accusamus, voluptatem
+    alias nostrum voluptas omnis? In culpa nostrum qui quos repellendus non magni officiis dolor corrupti nihil
+    assumenda perferendis, nam debitis soluta vel dignissimos laborum cum. Qui recusandae nulla esse sit accusantium
+    voluptas temporibus. Cupiditate, nemo impedit? Molestias impedit quaerat dolorum reprehenderit sapiente odio harum
+    officiis unde soluta dolores quis alias neque blanditiis aperiam, nemo sequi aut corporis numquam adipisci autem
+    nisi nobis, inventore doloremque aliquam? Eius reprehenderit eveniet, tenetur et cum odio, error totam debitis a
+    doloribus placeat praesentium aspernatur mollitia ratione illo cumque commodi eum beatae voluptates reiciendis.
+    Repudiandae eaque expedita beatae perspiciatis soluta dolores sint corporis aliquam quis pariatur libero iste esse
+    magni necessitatibus porro autem ipsam, in doloribus animi dolor doloremque nemo facilis? Fuga aperiam magnam
+    aspernatur porro facere animi tempore incidunt ab veritatis aliquid dolorum veniam, sit voluptatem corporis commodi
+    dolorem repudiandae sunt assumenda vitae molestiae esse libero dolor explicabo. Corrupti, cum. Vel, ut corporis nisi
+    unde sint, facere similique sequi officiis ipsam a voluptatem voluptatum quaerat laudantium reprehenderit velit amet
+    adipisci consequatur quasi explicabo nam rerum, deleniti voluptas veniam! Error, nostrum soluta. Cumque minima quia
+    at animi. Nemo consequatur libero accusamus perspiciatis porro nesciunt similique laudantium adipisci beatae
+    quibusdam, expedita numquam corporis incidunt obcaecati eaque voluptate, totam inventore veritatis molestiae ipsum,
+    ad earum amet? Nesciunt eaque maiores similique doloribus, aperiam dolore aliquid accusantium, veniam quos repellat
+    nobis pariatur! Repellat sunt sit blanditiis quibusdam hic veniam quaerat necessitatibus harum, dicta quasi dolores,
+    minima obcaecati officiis mollitia sapiente excepturi consectetur voluptates voluptas id, eius voluptatem dolore
+    reiciendis. Deserunt, aperiam? Sapiente id officia aliquam eligendi aspernatur facilis nesciunt, cum labore,
+    voluptatem accusantium corrupti odit iusto ullam.</p>
+  <script>
+    let x = document.getElementById('mainDIV')
+    let z = getComputedStyle(x)
+    console.log(z);
+    // console.log(z.backgroundColor);
+    // console.log(z.width);
+    // console.log(z.height);
+
+
+
+    let btn = document.getElementById("btn");
+
+    let computedStyle = getComputedStyle(btn);
+    // console.log(computedStyle); //To check the computed style object
+    // console.log(computedStyle.backgroundColor); //To get the selected property value
+    // console.log(computedStyle.padding); //To get the selected property value
+  </script>
+</body>
+
+</html>

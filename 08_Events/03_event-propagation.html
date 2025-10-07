@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Propagation (Bubbling & Capturing)</title>
+</head>
+
+<body style="background-color: #414141; color: aliceblue;">
+  <h2>Event Propagation in JavaScript</h2>
+  <p>Event propagation me 2 types hote hain: <strong>Bubbling</strong> and <strong>Capturing</strong>. Neeche unka
+    example diya gaya hai.</p>
+
+  <div id="outerDiv" style="background-color: red; padding: 20px; margin: 10px;">
+    Outer Div
+    <div id="innerDiv" style="background-color: black; padding: 20px; margin: 10px;">
+      Inner Div
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------------------------------
+    // 👇👇👇 Event Propagation Explained 👇👇👇
+    // ---------------------------------------------------
+
+    // Jab aap kisi child element pe click karte ho,
+    // to event 2 phases me propagate karta hai:
+    // 1️⃣ Capturing Phase (Parent se Child tak)
+    // 2️⃣ Bubbling Phase (Child se Parent tak)
+
+    // Aap event listener ko capturing ya bubbling dono phase me attach kar sakte ho:
+    // => Third parameter true: Capturing phase
+    // => Third parameter false (ya by default): Bubbling phase
+
+    // ---------------------------------------------------
+    // 🧪 Bubbling Example (Child to Parent)
+    // ---------------------------------------------------
+
+    // document.getElementById('outerDiv').addEventListener('click', function () {
+    //   console.log('Outer Div Clicked (Bubbling)');
+    // }, false); // false => Bubbling mode (default)
+
+    // document.getElementById('innerDiv').addEventListener('click', function () {
+    //   console.log('Inner Div Clicked (Bubbling)');
+    // }, false); // false => Bubbling
+
+    // Agar aap Inner Div pe click karoge,
+    // Output:
+    // Inner Div Clicked (Bubbling)
+    // Outer Div Clicked (Bubbling)
+
+    // ---------------------------------------------------
+    // 🧪 Capturing Example (Parent to Child)
+    // ---------------------------------------------------
+
+    // document.getElementById('outerDiv').addEventListener('click', function () {
+    //   console.log('Outer Div Clicked (Bubbling)');
+    // }, true); // true => Capturing mode
+
+    // document.getElementById('innerDiv').addEventListener('click', function () {
+    //   console.log('Inner Div Clicked (Bubbling)');
+    // }, true); // true => Capturing
+
+
+    // document.querySelector('body').addEventListener('click', function (e) {
+    //   console.log('Body Clicked (Bubbling)');
+    // }, true); // true => Capturing
+    // Agar aap Inner Div pe click karoge,
+    // Output:
+    // Outer Div Clicked (Capturing)
+    // Inner Div Clicked (Capturing)
+
+    // ---------------------------------------------------
+    // 🔒 Stop Propagation (optional advanced)
+    // ---------------------------------------------------
+    // Agar aap chahte ho ki event aage na jaye (na bubble kare, na capture kare),
+    // to aap event.stopPropagation() ka use kar sakte ho:
+
+    // Example:
+    document.getElementById('innerDiv').addEventListener('click', function (event) {
+      event.stopPropagation();
+      console.log('Inner Div Clicked, propagation stopped');
+    }, false);
+
+    // ---------------------------------------------------
+    // Summary:
+    // ---------------------------------------------------
+    // ✅ Bubbling => Inner se Outer (default)
+    // ✅ Capturing => Outer se Inner (true pass karne par)
+    // ✅ stopPropagation() => Event ko aage propagate hone se roke
+
+
+
+
+
+
+
+
+  </script>
+</body>
+
+</html>

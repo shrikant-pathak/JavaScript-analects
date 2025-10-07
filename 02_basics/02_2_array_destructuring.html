@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array Destructuring Example</title>
+</head>
+
+<body>
+
+  <script>
+    // Array destructuring
+    let book = ["Programming", 200, 150];
+    let [bname, price, pages] = book;
+    console.log(bname);
+    console.log(price);
+    console.log(pages);
+
+    // Skipping values
+    let [onlyName, , onlyPages] = book;
+    console.log(onlyName);
+    console.log(onlyPages);
+
+    // Extra variable gets undefined
+    let [a, b, c, d] = book;
+    console.log(d);
+
+    // Default value
+    let [title, cost, totalPages, author = "Unknown"] = book;
+    console.log(author);
+
+    // Nested array destructuring
+    let arr = [1, 2, "Meghraj", true, undefined, ["a", "b", "c"], ["d", "e", "f"], ["g", "h", "i"]];
+    let [val1, val2, val3, val4, val5, sixth, [m, n, o], [p, q, r]] = arr;
+
+    console.log(val1);
+    console.log(val2);
+    console.log(val3);
+    console.log(sixth);
+    console.log(m);
+    console.log(n);
+    console.log(o);
+    console.log(p);
+    console.log(q);
+    console.log(r);
+
+    // Destructuring return value from function
+    function getBook() {
+      return arr;
+    }
+    // let z = getBook(); It will give total array
+    let [name, bookPrice, bookPages] = getBook();
+    console.log(name);
+    console.log(bookPrice);
+    console.log(bookPages);
+  </script>
+
+</body>
+
+</html>

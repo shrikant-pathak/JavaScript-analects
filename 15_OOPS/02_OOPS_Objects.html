@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to OOPS in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #2980b9;
+            font-size: 2em;
+            margin-top: 30px;
+        }
+
+        p,
+        ul {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: #ecf0f1;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 18px;
+        }
+
+        .example {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-left: 5px solid #2980b9;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .example code {
+            background-color: #fff;
+            color: #34495e;
+            display: block;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 40px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        .note {
+            font-style: italic;
+            color: #8e44ad;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .example {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Introduction to Object-Oriented Programming (OOPS) in JavaScript</h1>
+
+        <h2>Objects in OOPS (Constructor Functions and ES6 Classes)</h2>
+        <p>JavaScript objects, which you may already know, become even more powerful when we apply the concept of
+            Object-Oriented Programming (OOPS). In OOPS, objects are not just data structures; they also contain methods
+            that define the behavior of those objects. Let's see how constructor functions and classes are used to
+            create and manage objects in OOPS.</p>
+
+        <h3>Objects with Constructor Functions</h3>
+        <p>A constructor function is a special type of function in JavaScript that is used to create objects. It allows
+            us to define properties and methods that will be shared across all instances of the created object. The
+            <code>new</code> keyword is used to create a new object from a constructor function.</p>
+
+        <div class="example">
+            <h4>Example: Constructor Function</h4>
+            <pre><code>
+function Person(first, last, age) {
+    this.firstName = first;
+    this.lastName = last;
+    this.age = age;
+
+    // Method associated with the object
+    this.sayHi = function() {
+        alert("Hi, I am " + this.firstName);
+    };
+}
+
+// Create objects from the constructor function
+let person1 = new Person("John", "Doe", 30);
+let person2 = new Person("Jane", "Smith", 25);
+
+person1.sayHi();  // Output: "Hi, I am John"
+person2.sayHi();  // Output: "Hi, I am Jane"
+            </code></pre>
+            <p class="note">Yeh example dikhata hai ki hum constructor function ka use karke ek object bana sakte hain
+                jisme methods bhi hote hain.</p>
+        </div>
+
+        <h3>Objects with ES6 Classes</h3>
+        <p>ES6 introduced a more modern and cleaner syntax for defining objects, known as <code>class</code> syntax.
+            This makes working with objects in OOPS much easier and more readable compared to constructor functions.</p>
+
+        <div class="example">
+            <h4>Example: ES6 Class Syntax</h4>
+            <pre><code>
+class Person {
+    constructor(first, last, age) {
+        this.firstName = first;
+        this.lastName = last;
+        this.age = age;
+    }
+
+    // Method associated with the class
+    sayHi() {
+        alert("Hi, I am " + this.firstName);
+    }
+}
+
+// Create objects from the class
+let person1 = new Person("John", "Doe", 30);
+let person2 = new Person("Jane", "Smith", 25);
+
+person1.sayHi();  // Output: "Hi, I am John"
+person2.sayHi();  // Output: "Hi, I am Jane"
+            </code></pre>
+            <p class="note">Yeh example dikhata hai ki hum ES6 class syntax ka use karke bhi objects bana sakte hain jo
+                similar functionality provide karte hain.</p>
+        </div>
+
+        <h2>Key Differences Between Constructor Functions and Classes</h2>
+        <ul>
+            <li><strong>Syntax:</strong> Constructor functions use a function declaration and the <code>new</code>
+                keyword, whereas classes use the <code>class</code> keyword and have a cleaner syntax.</li>
+            <li><strong>Method Definition:</strong> In constructor functions, methods are defined inside the function
+                body, while in classes, methods are defined directly inside the class.</li>
+            <li><strong>Inheritance:</strong> Inheritance is easier to manage with classes, as they support a
+                straightforward inheritance model using <code>extends</code>.</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>In OOPS, objects play a central role in organizing and structuring code. Constructor functions and ES6
+            classes are two ways to define and create objects in JavaScript. Both allow you to define properties and
+            methods, but ES6 classes provide a more modern, readable syntax and better support for inheritance.</p>
+
+    </div>
+
+</body>
+
+</html>

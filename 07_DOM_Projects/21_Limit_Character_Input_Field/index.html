@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: black;
+        }
+
+        .container {
+            background-color: white;
+            width: 450px;
+            padding: 50px 30px;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            top: 50%;
+            left: 50%;
+            border-radius: 8px;
+            box-shadow: 10px 10px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            resize: none;
+            padding: 20px;
+            color: #202020;
+            border: 1.5px solid #b2b2b2;
+            border-radius: 5px;
+        }
+
+        p {
+            width: 100%;
+            text-align: right;
+            margin-top: 15px;
+            color: #737373;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: red;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <textarea id="my-text" rows="5" placeholder="Type Something Here"></textarea>
+        <p id="result">0 / 60</p>
+        <button type="button">Submit</button>
+    </div>
+
+    <script>
+        const myText = document.getElementById("my-text");
+        const result = document.getElementById("result");
+        const limit = 60;
+
+        myText.addEventListener("input", () => {
+            const textLength = myText.value.length;
+            result.textContent = `${textLength} / ${limit}`;
+
+            if (textLength > limit) {
+                result.style.color = "red";
+            } else {
+                result.style.color = "#737373";
+            }
+        });
+    </script>
+</body>
+
+</html>
